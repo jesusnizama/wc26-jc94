@@ -1,0 +1,248 @@
+/* ============================================================
+   Jersey Country 94 — Design Tokens
+   Colors, Type, Spacing, Radii, Shadows
+   ============================================================ */
+
+/* ---- Fonts ---- */
+@font-face {
+  font-family: "HK Grotesk Wide";
+  src: url("fonts/HKGroteskWide-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk Wide";
+  src: url("fonts/HKGroteskWide-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk Wide";
+  src: url("fonts/HKGroteskWide-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk Wide";
+  src: url("fonts/HKGroteskWide-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ============================================================
+     COLORS — Brand
+     ============================================================ */
+
+  /* Core surfaces — deep near-black with subtle warmth */
+  --jc-black:        #0A0A0B;   /* page background */
+  --jc-ink:          #111114;   /* card / elevated surface */
+  --jc-ink-2:        #1A1A1F;   /* hover surface, divider hairline */
+  --jc-ink-3:        #26262C;   /* borders, input bg */
+
+  /* Brand gold — pulled from the crest */
+  --jc-gold:         #F2B71B;   /* primary accent */
+  --jc-gold-hi:      #FFCB3A;   /* hover / brighter highlight */
+  --jc-gold-lo:      #B8860D;   /* pressed / dimmed */
+
+  /* Optional electric green — used sparingly for "live" or alerts */
+  --jc-volt:         #C6FF3D;
+
+  /* Neutrals — text on dark */
+  --jc-white:        #FFFFFF;
+  --jc-fg-1:         #FFFFFF;   /* primary text */
+  --jc-fg-2:         #B8B8C0;   /* secondary text */
+  --jc-fg-3:         #6E6E78;   /* tertiary / meta */
+  --jc-fg-disabled:  #3A3A42;
+
+  /* Semantic */
+  --jc-success:      #2BD17E;
+  --jc-warn:         #F2B71B;
+  --jc-error:        #FF4A4A;
+  --jc-whatsapp:     #25D366;   /* WhatsApp brand green */
+  --jc-whatsapp-hi:  #1FBD5A;
+
+  /* Aliases — semantic */
+  --bg:              var(--jc-black);
+  --surface:         var(--jc-ink);
+  --surface-hover:   var(--jc-ink-2);
+  --border:          var(--jc-ink-3);
+  --fg-1:            var(--jc-fg-1);
+  --fg-2:            var(--jc-fg-2);
+  --fg-3:            var(--jc-fg-3);
+  --accent:          var(--jc-gold);
+  --accent-hi:       var(--jc-gold-hi);
+
+  /* ============================================================
+     TYPOGRAPHY
+     ============================================================ */
+
+  --font-display: "HK Grotesk Wide", "Archivo", "Inter", system-ui, sans-serif;
+  --font-body:    "HK Grotesk Wide", "Archivo", "Inter", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Type scale — editorial / sport, large display */
+  --fs-display:   clamp(56px, 8vw, 144px);   /* hero tagline */
+  --fs-h1:        clamp(40px, 5vw, 72px);    /* section header */
+  --fs-h2:        clamp(28px, 3.2vw, 44px);  /* sub-section */
+  --fs-h3:        22px;                       /* card titles */
+  --fs-lg:        18px;
+  --fs-body:      16px;
+  --fs-sm:        14px;
+  --fs-xs:        12px;                       /* eyebrow / meta */
+
+  --lh-tight:     0.92;
+  --lh-snug:      1.1;
+  --lh-normal:    1.45;
+
+  --ls-display:   -0.03em;   /* tight on giant type */
+  --ls-tight:     -0.01em;
+  --ls-normal:    0;
+  --ls-eyebrow:   0.18em;    /* uppercase eyebrow / labels */
+
+  --fw-light:     300;
+  --fw-regular:   400;
+  --fw-semi:      600;
+  --fw-bold:      700;
+
+  /* ============================================================
+     SPACING — 4px base
+     ============================================================ */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+  --sp-32: 128px;
+
+  /* ============================================================
+     RADII — mostly sharp; sport feel
+     ============================================================ */
+  --r-0:  0px;
+  --r-1:  2px;
+  --r-2:  4px;
+  --r-3:  8px;
+  --r-pill: 999px;
+
+  /* ============================================================
+     SHADOWS — used sparingly on dark; rely on borders + glow
+     ============================================================ */
+  --shadow-sm:  0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md:  0 8px 24px rgba(0,0,0,0.4);
+  --shadow-lg:  0 24px 60px rgba(0,0,0,0.55);
+  --glow-gold:  0 0 0 1px rgba(242,183,27,0.6), 0 8px 32px rgba(242,183,27,0.18);
+
+  /* ============================================================
+     MOTION
+     ============================================================ */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast:      120ms;
+  --dur-base:      220ms;
+  --dur-slow:      420ms;
+
+  /* ============================================================
+     LAYOUT
+     ============================================================ */
+  --container:     1440px;
+  --container-pad: clamp(20px, 4vw, 64px);
+  --header-h:      72px;
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES
+   ============================================================ */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg-1);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.display, h1.display {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+  text-transform: uppercase;
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semi);
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+p, .body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+.eyebrow, .label {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semi);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--fg-3);
+}
+
+/* PRICE — the loudest element on every product card.
+   Larger than the country title; dominates the card meta row. */
+.price {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  font-size: 44px;
+  line-height: 0.92;
+  color: var(--jc-gold);
+}
+.price .price__currency {
+  font-size: 0.55em;
+  letter-spacing: 0.02em;
+  margin-right: 4px;
+  vertical-align: 0.18em;
+  color: var(--jc-gold);
+  opacity: 0.85;
+}
+
+.meta {
+  font-size: var(--fs-sm);
+  color: var(--fg-3);
+}
