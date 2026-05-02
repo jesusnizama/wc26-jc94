@@ -79,7 +79,9 @@ function ProductCard({ jersey, index = 0 }) {
       <span className="jc-card__scan" aria-hidden="true" />
       {drop && <span className="jc-card__ribbon">Drop {drop}</span>}
       <div className="jc-card__media">
-        <JerseyPlaceholder code={code} tone={tone} />
+        {jersey.img
+          ? <img src={jersey.img} alt={`Camiseta ${country}`} className="jc-card__img" />
+          : <JerseyPlaceholder code={code} tone={tone} />}
       </div>
       <div className="jc-card__quick">
         <window.WhatsAppIcon size={14} color="currentColor" />
